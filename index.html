@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10291f">
+<title>Uma caixinha de Natal do Polo Norte</title>
+<style>
+:root{--forest:#10291f;--green:#1d4934;--red:#8d3038;--gold:#e2c17a;--cream:#fff8e9;--paper:#fffaf0;--ink:#49372d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--cream);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0,#315b40 0,#173a2b 42%,#0c2119 100%);min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}.wrap{width:min(900px,calc(100% - 28px));margin:auto;padding:28px 0 60px;position:relative;z-index:2}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e6d5a9;padding:6px 2px 20px}
+.music{background:#10291fdd;border:1px solid #e2c17a88;color:#fff3d7;border-radius:30px;padding:10px 13px;font-size:12px;letter-spacing:0}
+.lights{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;z-index:5;pointer-events:none}
+.lights i{width:9px;height:15px;border-radius:50%;background:#f6d77f;box-shadow:0 0 13px 4px #f6d77f99;animation:blink 1.8s infinite alternate}
+.lights i:nth-child(3n){background:#d96e68;box-shadow:0 0 13px 4px #d96e6899}.lights i:nth-child(3n+1){background:#a9c98c;box-shadow:0 0 13px 4px #a9c98c99}
+@keyframes blink{to{opacity:.35;transform:scale(.75)}}
+.hero{text-align:center;min-height:calc(100vh - 95px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 0}
+.stamp{font:11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.03;font-weight:normal;color:#fff0d0;margin:16px 0}
+.hero p{max-width:560px;line-height:1.75;color:#e7dcc4;font-size:1.06rem}
+.envelope{width:min(310px,80vw);height:205px;margin:25px auto 30px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 20px #0005);transition:transform .3s}
+.envelope:hover{transform:translateY(-5px) rotate(-1deg)}
+.boxbase{position:absolute;inset:38px 0 0;background:linear-gradient(135deg,#a9363b,#76242d);border:2px solid #e0bd70;border-radius:8px;box-shadow:inset 0 0 0 7px #ffffff12}
+.lid{position:absolute;top:20px;left:-5px;width:calc(100% + 10px);height:68px;background:linear-gradient(135deg,#c34a4c,#8e3038);border:2px solid #e6c77d;border-radius:7px;transform-origin:top center;z-index:3;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.lid:after{content:"";position:absolute;left:50%;top:18px;transform:translateX(-50%);width:42px;height:30px;border:5px solid #e9cf8a;border-radius:50% 50% 10% 10%}
+.lid:before{content:"";position:absolute;left:50%;top:28px;transform:translateX(-50%);width:60px;height:25px;border:5px solid #e9cf8a;border-radius:50%;z-index:2}
+.ribbon-v{position:absolute;top:0;bottom:0;left:calc(50% - 12px);width:24px;background:#e6c779;z-index:2}
+.ribbon-h{position:absolute;left:0;right:0;top:83px;height:22px;background:#e6c779;z-index:2}
+.seal{position:absolute;z-index:4;left:50%;top:90px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:#e7c979;color:#7b2931;display:grid;place-items:center;font-size:25px;border:3px solid #fff0c8}
+.envelope.open .lid{transform:rotateX(155deg);z-index:0}.envelope.open{transform:translateY(-8px)}
+.openhint{font:12px Arial,sans-serif;letter-spacing:.12em;color:#ead8ad;text-transform:uppercase}
+.btn{border:0;border-radius:30px;padding:13px 23px;background:linear-gradient(135deg,#f0d58f,#c69a4d);color:#382719;font-weight:bold;box-shadow:0 8px 22px #0003;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.hidden{display:none!important}
+section{margin:45px 0;scroll-margin-top:30px}.section-head{text-align:center;margin:0 auto 22px}.section-head .stamp{margin-bottom:9px}.section-head h2{font-weight:normal;font-size:clamp(2rem,5vw,3rem);margin:0 0 9px;color:#f5dfac}.section-head p{line-height:1.65;color:#e0d4bd;max-width:650px;margin:auto}
+.paper{position:relative;background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(22px,5vw,42px);box-shadow:0 20px 50px #0004;overflow:hidden}
+.paper:before{content:"";position:absolute;inset:10px;border:1px solid #d9c59e;border-radius:12px;pointer-events:none}
+.paper h3{color:var(--red);font-size:1.8rem;font-weight:normal;text-align:center;margin:0 0 12px}.intro{text-align:center;line-height:1.7;color:#796958;max-width:650px;margin:0 auto 24px}
+.memories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.memory{border:1px solid #e3d5ba;border-radius:13px;background:#fffdf7;padding:17px;text-align:left;color:var(--ink);min-height:145px;transition:.2s}
+.memory:hover{transform:translateY(-3px);box-shadow:0 8px 18px #49372d15}.memory .ico{font-size:1.8rem;display:block;margin-bottom:8px}.memory b{display:block;color:#87333a;margin-bottom:6px;font-size:1.02rem}.memory small{color:#806f60;line-height:1.45}.detail{display:none;border-top:1px dashed #d7c5a4;margin-top:10px;padding-top:9px;line-height:1.55;font-size:.9rem}.memory.active .detail{display:block}
+.grinchline{text-align:center;margin:22px 0 0;color:#627c49;font-style:italic}.grinchline span{font-size:2rem;display:block;margin-bottom:5px}
+.quiz{max-width:680px;margin:auto}.progress{height:7px;border-radius:9px;background:#e8ddc8;overflow:hidden;margin:16px 0 22px}.progress span{display:block;height:100%;width:0;background:#923b40;transition:width .3s}.qmeta{font:11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a8059}.qtitle{font-size:1.28rem;line-height:1.45;margin:12px 0 18px}.answers{display:grid;gap:9px}.answer{background:#fffdf7;border:1px solid #dfd0b4;border-radius:11px;padding:13px;text-align:left;color:#49372d}.answer:hover{border-color:#9c4a4d;background:#fff6e9}.answer.chosen{border-color:#923b40;background:#f5e9d6}.feedback{min-height:42px;color:#81363a;line-height:1.5;margin:14px 0}.quizbottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.result{text-align:center;padding:10px}.result .big{font-size:3rem}.result h3{margin-top:10px}
+.letter{line-height:1.9;text-align:center;font-size:1.06rem;position:relative;z-index:1}.letter p{margin:0 0 16px}.sign{font-size:1.35rem;color:#8b3439;font-style:italic;margin-top:22px}
+.choco{display:flex;gap:18px;align-items:center;background:#633b30;border:1px solid #d8b66b;border-radius:17px;padding:22px;margin-top:20px;box-shadow:0 12px 28px #0003}.cup{font-size:4.6rem;filter:drop-shadow(0 5px 7px #24140f66);flex:0 0 auto}.choco h3{color:#f4dba7;font-size:1.4rem;text-align:left;margin:0 0 8px}.choco p{color:#f8e9d3;line-height:1.65;margin:0}.choco .small{color:#efd39b;font-style:italic;margin-top:8px}
+footer{text-align:center;color:#d9c9a8;font:12px Arial,sans-serif;letter-spacing:.06em;margin-top:45px}
+.snow{position:fixed;top:-15px;color:white;opacity:.7;pointer-events:none;z-index:1;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:580px){.memories{grid-template-columns:1fr}.topline{font-size:9px}.choco{align-items:flex-start;padding:17px;gap:10px}.cup{font-size:3.4rem}.music{font-size:11px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+ <div class="topline"><span>Correio especial • Polo Norte</span><button class="music" id="music">♫ Ligar musiquinha</button></div>
+ <header class="hero" id="top">
+  <div class="stamp">Uma entrega muito especial</div>
+  <h1>Uma caixinha de Natal<br>do Polo Norte para você</h1>
+  <p>O trenó fez uma parada especial por aqui. Dentro desta caixinha existem lembranças, algumas brincadeiras e uma mensagem feita com muito carinho.</p>
+  <div class="envelope" id="gift" role="button" tabindex="0" aria-label="Abrir a caixinha de Natal">
+   <div class="boxbase"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="lid"></div><div class="seal">✦</div>
+  </div>
+  <div class="openhint" id="hint">Toque na caixinha para abrir seu presente</div>
+  <button class="btn hidden" id="enter">Entrar na surpresa ✨</button>
+ </header>
+
+ <div id="contents" class="hidden">
+  <section id="memorias">
+   <div class="section-head"><div class="stamp">Arquivo de boas lembranças</div><h2>Nossos Natais</h2><p>Não é uma linha do tempo. São momentos, tradições e pequenas coisas que fazem essa época ser tão especial para nós. Toque nos cartões para abrir cada lembrança.</p></div>
+   <div class="paper">
+    <h3>Pequenas coisas, grandes lembranças</h3>
+    <p class="intro">Quando penso nos nossos Natais, lembro de situações que, quando juntamos, formam um pedacinho muito especial da nossa história.</p>
+    <div class="memories">
+     <button class="memory"><span class="ico">🏡</span><b>O Natal na casa dos seus pais</b><small>Todo mundo reunido… e eu com aquela vergonha.</small><span class="detail">Aquele Natal em que fui passar a noite com sua família. Hoje é uma lembrança que consigo recordar com muito carinho — e até rir um pouquinho daquela minha timidez.</span></button>
+     <button class="memory"><span class="ico">📺</span><b>Ceias, filmes e séries</b><small>Nossa programação especial de Natal.</small><span class="detail">Esqueceram de Mim, os episódios especiais de Natal das séries que gostamos e até Stranger Things fazendo parte desse clima. Sempre tem espaço para mais um episódio ou filme.</span></button>
+     <button class="memory"><span class="ico">🍽️</span><b>O famoso pós-ceia</b><small>O Natal também continua no dia seguinte.</small><span class="detail">O almoço com o famoso resto de ontem já virou quase uma extensão da comemoração. E, convenhamos, às vezes fica até melhor no dia seguinte.</span></button>
+     <button class="memory"><span class="ico">🎲</span><b>Brincadeiras, bingo e risadas</b><small>A família reunida e a diversão garantida.</small><span class="detail">As brincadeiras, os bingos, as conversas e as risadas fazem parte daqueles momentos que deixam o Natal ainda mais gostoso.</span></button>
+     <button class="memory"><span class="ico">🍫</span><b>Chocolate e pequenas delícias</b><small>Porque um docinho sempre tem seu lugar.</small><span class="detail">Entre chocolates, guloseimas e as comidinhas de Natal, também estão aqueles pequenos prazeres que deixam tudo mais gostoso.</span></button>
+     <button class="memory"><span class="ico">🧸</span><b>Pijamas de Natal</b><small>Uma lembrança azul, aconchegante e cheia de carinho.</small><span class="detail">Aquele Natal no interior e os nossos pijamas azuis. Mais uma daquelas lembranças simples que merecem ficar guardadas.</span></button>
+    </div>
+    <p class="grinchline"><span>💚 🎄 💚</span>E claro que o Grinch também ganhou seu espacinho entre os nossos filmes de Natal!</p>
+   </div>
+  </section>
+
+  <section id="quiz">
+   <div class="section-head"><div class="stamp">Uma pequena brincadeira</div><h2>Desafio de Natal</h2><p>Um pouquinho de filmes, séries e da nossa história. Vamos ver como você se sai?</p></div>
+   <div class="paper quiz">
+    <div id="play"><div class="qmeta" id="qmeta">Pergunta 1 de 6</div><div class="progress"><span id="bar"></span></div><div class="qtitle" id="q"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="quizbottom"><span style="font-size:.82rem;color:#806f60">Escolha uma resposta</span><button class="btn" id="next" disabled>Próxima</button></div></div>
+    <div class="result hidden" id="result"><div class="big">🎁</div><h3>Caixinha concluída!</h3><p id="score"></p><p>O melhor de tudo é que a gente tem muitas lembranças boas para continuar colecionando.</p><button class="btn" id="again">Brincar novamente</button></div>
+   </div>
+  </section>
+
+  <section id="ending">
+   <div class="section-head"><div class="stamp">A última surpresa</div><h2>Um Natal que é tão nosso</h2></div>
+   <div class="paper">
+    <h3>Uma mensagem especial</h3>
+    <div class="letter">
+     <p>O Natal é, sem dúvidas, uma das nossas datas preferidas. E acho que a magia dessa época não está só nas luzes, nas comidas, nos presentes ou na decoração. Está em tudo que a gente vive, nas tradições que construímos e na alegria de poder compartilhar mais um Natal juntos.</p>
+     <p>Gosto de pensar em todas essas pequenas coisas que já fazem parte dos nossos Natais: as ceias, os filmes, as séries, as brincadeiras, os chocolates e até o famoso almoço com o resto de ontem. São momentos simples, mas que têm um significado enorme para mim.</p>
+     <p>Que a gente ainda tenha muitos Natais para celebrar, novas lembranças para guardar e muitas tradições para inventar. Que nunca faltem motivos para rir, estar perto e aproveitar essa época do nosso jeitinho.</p>
+     <p class="sign">Feliz Natal! Eu amo você. ❤️</p>
+    </div>
+   </div>
+   <div class="choco">
+    <div class="cup" aria-label="Xícara de chocolate quente">☕</div>
+    <div><h3>Tem mais uma surpresa…</h3><p>Hoje ou amanhã, a gente pode continuar comemorando do nosso jeitinho: com um chocolate quente preparado por mim, muito carinho e a melhor companhia que eu poderia ter.</p><p class="small">Nosso encontro está marcado? ❤️</p></div>
+   </div>
+  </section>
+  <footer>Preparado com carinho • Do Polo Norte, com amor 🎄</footer>
+ </div>
+</div>
+<script>
+// Trilha natalina original de sininhos, gerada no próprio navegador.
+let ctx=null,timer=null,on=false,idx=0;
+const notes=[659.25,783.99,880,783.99,698.46,587.33,523.25,587.33,659.25,659.25,783.99,880,783.99,698.46,587.33,523.25,587.33,659.25];
+function bell(f,t){let o=ctx.createOscillator(),g=ctx.createGain(),o2=ctx.createOscillator(),g2=ctx.createGain();o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.01;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.105,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.48);g2.gain.setValueAtTime(.0001,t);g2.gain.exponentialRampToValueAtTime(.022,t+.02);g2.gain.exponentialRampToValueAtTime(.0001,t+.31);o.connect(g);g.connect(ctx.destination);o2.connect(g2);g2.connect(ctx.destination);o.start(t);o2.start(t);o.stop(t+.5);o2.stop(t+.34)}
+function startMusic(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();on=true;document.getElementById('music').textContent='♫ Pausar música';function step(){if(on){bell(notes[idx++%notes.length],ctx.currentTime)}}step();timer=setInterval(step,520)}
+function stopMusic(){on=false;clearInterval(timer);timer=null;document.getElementById('music').textContent='♫ Ligar musiquinha'}
+document.getElementById('music').onclick=()=>on?stopMusic():startMusic();
+const gift=document.getElementById('gift'),enter=document.getElementById('enter');
+function openGift(){if(gift.classList.contains('open'))return;gift.classList.add('open');document.getElementById('hint').textContent='Sua surpresa está pronta!';enter.classList.remove('hidden');if(!on)startMusic()}
+gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+enter.onclick=()=>{document.getElementById('contents').classList.remove('hidden');document.getElementById('memorias').scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('.memory').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('active')));
+
+const questions=[
+ {q:'Na última temporada de Stranger Things, qual personagem usa sua conexão com Vecna para enfrentar os Demogorgons e proteger os amigos?',a:['Mike','Will','Dustin','Lucas'],c:1,why:'É Will: ele usa sua conexão com Vecna e consegue derrubar os Demogorgons.'},
+ {q:'Em Esqueceram de Mim (1990), para qual cidade a família McCallister viaja no Natal?',a:['Paris','Londres','Roma','Nova York'],c:0,why:'A família viaja para Paris e, na correria, acaba deixando Kevin para trás.'},
+ {q:'No filme O Grinch, quem é o personagem verde que tenta acabar com o Natal de Quemlândia?',a:['Max','Fred','O Grinch','Prefeito Augustus'],c:2,why:'É o próprio Grinch, que tenta roubar o Natal dos moradores de Quemlândia.'},
+ {q:'No final de Stranger Things, como os amigos se reúnem uma última vez antes de seguirem seus caminhos?',a:['Para uma festa de formatura','Para uma partida de Dungeons & Dragons','Para assistir a um filme','Para uma viagem de carro'],c:1,why:'A série termina com o grupo concluindo uma última campanha de Dungeons & Dragons.'},
+ {q:'Qual seria o nosso programa perfeito para continuar comemorando o Natal?',a:['Sair com os amigos e aproveitar a noite','Ficar em casa de pijama, juntinhos e no aconchego','Fazer uma festa enorme','Passar o dia inteiro trabalhando'],c:1,why:'Um programa aconchegante, de pijama e juntinhos, combina com o convite que vem no final.'},
+ {q:'Qual dessas coisas mais representa os nossos Natais?',a:['Ceia, presentes e dormir cedo','Filmes, séries e nada de sobremesa','Família reunida, brincadeiras e boas risadas','Um pouco de tudo, incluindo o famoso resto de ontem!'],c:3,why:'É um pouco de tudo: ceia, filmes, família, brincadeiras, chocolate e o famoso pós-ceia.'}
+];
+let pos=0,points=0,locked=false;
+const q=document.getElementById('q'),answers=document.getElementById('answers'),feedback=document.getElementById('feedback'),next=document.getElementById('next');
+function showQ(){locked=false;next.disabled=true;feedback.textContent='';let item=questions[pos];document.getElementById('qmeta').textContent=`Pergunta ${pos+1} de ${questions.length}`;document.getElementById('bar').style.width=(pos/questions.length*100)+'%';q.textContent=item.q;answers.innerHTML='';item.a.forEach((v,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>choose(i);answers.appendChild(b)});next.textContent=pos===questions.length-1?'Ver resultado':'Próxima'}
+function choose(i){if(locked)return;locked=true;let item=questions[pos];[...answers.children].forEach((b,j)=>{b.disabled=true;if(j===item.c)b.classList.add('chosen')});if(i===item.c){points++;feedback.textContent='Acertou! '+item.why}else feedback.textContent='Quase! '+item.why;next.disabled=false}
+next.onclick=()=>{if(!locked)return;if(pos<questions.length-1){pos++;showQ()}else{document.getElementById('play').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('score').textContent=`Você acertou ${points} de ${questions.length} perguntas!`;document.getElementById('bar').style.width='100%'}};
+document.getElementById('again').onclick=()=>{pos=0;points=0;document.getElementById('result').classList.add('hidden');document.getElementById('play').classList.remove('hidden');showQ()};
+showQ();
+for(let i=0;i<20;i++){let s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(10+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*20)+'s';s.style.fontSize=(9+Math.random()*13)+'px';document.body.appendChild(s)}
+</script>
+</body>
+</html>
